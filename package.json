@@ -1,6 +1,6 @@
 {
   "name": "kschema-api-gen-endpointsjs",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "description": "CLI to build for endpointsjs, the table name, DataPath and configpath",
   "keywords": [
     "cli",
@@ -10,7 +10,7 @@
     "project-generator"
   ],
   "dependencies": {
-    "express-fix-routes-js": "^1.2.1"
+    "express-fix-routes-js": "^1.9.2"
   },
   "type": "module",
   "exports": {
