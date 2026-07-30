@@ -15,6 +15,7 @@
             --code-bg: #1e1e1e;
             --code-text: #d4d4d4;
             --border-color: #dee2e6;
+            --nav-bg: #fff;
         }
 
         body {
@@ -23,12 +24,55 @@
             color: var(--text-color);
             line-height: 1.6;
             margin: 0;
-            padding: 40px 20px;
+            padding: 0;
         }
 
-        .container {
+        /* Navigation Header */
+        .navbar {
+            background-color: var(--nav-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
             max-width: 800px;
             margin: 0 auto;
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn.active {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .nav-btn.inactive {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+
+        .nav-btn.inactive:hover {
+            background-color: #dee2e6;
+            color: #212529;
+        }
+
+        /* Main Workspace Container */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
             background: var(--container-bg);
             padding: 40px;
             border-radius: 8px;
@@ -111,6 +155,14 @@
 </head>
 
 <body>
+
+    <!-- Top Navigation Bar Component -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-btn active">⚙️ How It Works</a>
+            <a href="why-use-this-repo.html" class="nav-btn inactive">💡 Why Use This Repo</a>
+        </div>
+    </nav>
 
     <div class="container">
         <h1>Repository: KSCHEMA-API-GEN-ENDPOINTSJS</h1>
