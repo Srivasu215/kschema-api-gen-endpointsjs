@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KSCHEMA-API-GEN-ENDPOINTSJS - Setup & Execution Guide</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --container-bg: #ffffff;
+            --text-color: #212529;
+            --primary-color: #007bff;
+            --primary-hover: #0056b3;
+            --code-bg: #1e1e1e;
+            --code-text: #d4d4d4;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-top: 0;
+            color: #111;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-top: 30px;
+            color: #333;
+        }
+
+        p {
+            margin: 10px 0 20px 0;
+        }
+
+        .step-list {
+            padding-left: 20px;
+        }
+
+        .step-list li {
+            margin-bottom: 25px;
+        }
+
+        .step-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 0.9rem;
+            margin: 10px 0;
+        }
+
+        code {
+            background-color: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.95rem;
+            color: #d63384;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: inherit;
+            font-size: inherit;
+        }
+
+        .highlight-box {
+            background-color: #e8f4fd;
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            border-radius: 0 6px 6px 0;
+            margin: 20px 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Repository: KSCHEMA-API-GEN-ENDPOINTSJS</h1>
+
+        <p>This repository provides an automated generator tool designed to rapidly scaffold API endpoints and routing
+            structures inside your project directory based on configured database schema tables.</p>
+
+        <h2>How the Script Works</h2>
+        <p>When you execute the test runner, it dynamically references the core generator logic to construct destination
+            folders named after your schemas (e.g., <code>Table1</code>, <code>Table2</code>). Inside these generated
+            directories, the script automatically populates boilerplate routing configurations like
+            <code>end-points.js</code> and <code>routes.js</code>.</p>
+
+        <h2>Step-by-Step Execution Guide</h2>
+
+        <ol class="step-list">
+            <li>
+                <span class="step-title">Step 1: Install Dependencies</span>
+                <p>Ensure you are inside the root repository folder containing your <code>package.json</code> file, then
+                    open your terminal and run:</p>
+                <pre><code>npm install</code></pre>
+            </li>
+
+            <li>
+                <span class="step-title">Step 2: Review the Test Configuration</span>
+                <p>The execution template is located at <code>test/index.js</code>. It specifies which target tables to
+                    generate files for using the configuration parameters shown below:</p>
+                <pre><code>import index from "../index.js";
+
+const startFunc = async () => {
+    const fn = await index();
+
+    await fn({
+        folderName: "Table2",
+        toPath: process.cwd(),
+        showLog: false,
+        isAnnounce: false,
+        tableName: "Table1"
+    });
+};
+
+startFunc().then();</code></pre>
+            </li>
+
+            <li>
+                <span class="step-title">Step 3: Run the Script</span>
+                <p>Execute the script file using Node.js through your terminal environment from the project root
+                    directory:</p>
+                <pre><code>node test/index.js</code></pre>
+            </li>
+
+            <li>
+                <span class="step-title">Step 4: Verify the Generated Artifacts</span>
+                <p>After successful execution, check your file explorer tree layout. You will see newly scaffolded
+                    directories matching your configuration parameters containing operational endpoint boilerplate code:
+                </p>
+                <pre><code>kschema-api-gen-endpointsjs/
+├── Table1/
+│   ├── end-points.js
+│   └── routes.js
+└── Table2/</code></pre>
+            </li>
+        </ol>
+
+        <div class="highlight-box">
+            <p><strong>Configuration Note:</strong> You can modify the parameters passed into the <code>fn()</code>
+                method inside <code>test/index.js</code> to target different directory paths or tables dynamically
+                depending on your project architecture requirements.</p>
+        </div>
+    </div>
+
+</body>
+
+</html>
